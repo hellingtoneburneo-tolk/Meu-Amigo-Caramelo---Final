@@ -71,17 +71,12 @@
                     <!-- Dinâmico via JS -->
                 </nav>
 
-                <div class="hidden md:flex items-center gap-4">
+                <div class="flex items-center gap-4">
                     <span id="user-greeting" class="text-sm font-semibold text-gray-700 hidden"></span>
                     <button id="btn-logout" class="hidden text-sm bg-gray-100 hover:bg-red-50 text-gray-600 hover:text-red-600 px-3 py-1.5 rounded-lg transition font-medium items-center gap-2" onclick="logout()">
                         <i class="fa-solid fa-right-from-bracket"></i> Sair
                     </button>
                 </div>
-
-                <!-- Botão Hambúrguer (Mobile) -->
-                <button id="btn-mobile-menu" class="md:hidden hidden w-10 h-10 items-center justify-center rounded-xl bg-beige text-primary-dark border border-beige-dark text-lg" onclick="toggleMobileMenu()" aria-label="Abrir menu">
-                    <i class="fa-solid fa-bars" id="mobile-menu-icon"></i>
-                </button>
             </div>
         </div>
         <!-- Mobile Menu -->
@@ -243,12 +238,7 @@
                         <h3 class="text-base font-bold text-secondary flex items-center gap-2">
                             <i class="fa-solid fa-clipboard-list text-primary"></i> Solicitações de Adoção
                         </h3>
-                        <div class="flex items-center gap-2">
-                            <span class="text-xs bg-beige text-primary-dark font-bold px-2.5 py-1 rounded-full" id="dash-pending-count">0 pendentes</span>
-                            <button onclick="exportCSV('adoptions')" class="text-[11px] bg-green-50 hover:bg-green-100 text-green-700 border border-green-200 font-bold px-2.5 py-1 rounded-lg transition flex items-center gap-1">
-                                <i class="fa-solid fa-file-csv"></i> Exportar CSV
-                            </button>
-                        </div>
+                        <span class="text-xs bg-beige text-primary-dark font-bold px-2.5 py-1 rounded-full" id="dash-pending-count">0 pendentes</span>
                     </div>
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-xs text-gray-600">
@@ -270,14 +260,9 @@
 
                 <!-- Doações PIX Recentes -->
                 <div class="bg-white rounded-2xl shadow-sm border border-beige-dark p-5">
-                    <div class="flex justify-between items-center mb-4">
-                        <h3 class="text-base font-bold text-secondary flex items-center gap-2">
-                            <i class="fa-brands fa-pix text-green-600"></i> Últimas Doações de Campanhas
-                        </h3>
-                        <button onclick="exportCSV('donations')" class="text-[11px] bg-green-50 hover:bg-green-100 text-green-700 border border-green-200 font-bold px-2.5 py-1 rounded-lg transition flex items-center gap-1">
-                            <i class="fa-solid fa-file-csv"></i> Exportar CSV
-                        </button>
-                    </div>
+                    <h3 class="text-base font-bold text-secondary mb-4 flex items-center gap-2">
+                        <i class="fa-brands fa-pix text-green-600"></i> Últimas Doações de Campanhas
+                    </h3>
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-xs text-gray-600">
                             <thead class="bg-beige/50 text-gray-700 uppercase font-bold">
@@ -294,13 +279,6 @@
                         </table>
                     </div>
                 </div>
-            </div>
-
-            <!-- Utilitário de Testes -->
-            <div class="flex justify-center pt-2 pb-4">
-                <button onclick="resetDemoData()" class="text-[11px] text-gray-400 hover:text-red-600 font-semibold transition">
-                    🔄 Resetar Dados de Teste
-                </button>
             </div>
         </section>
 
@@ -367,10 +345,6 @@
                     <span class="font-bold text-xs text-gray-700 uppercase flex items-center gap-1">
                         <i class="fa-solid fa-filter text-primary"></i> Filtrar:
                     </span>
-                    <div class="relative w-full sm:w-64">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
-                        <input type="text" id="filter-search" placeholder="Buscar por nome ou raça..." oninput="renderUserCatalog()" class="w-full border border-beige-dark rounded-xl pl-8 pr-3 py-2 text-xs font-semibold text-gray-700 bg-white outline-none focus:ring-2 focus:ring-primary">
-                    </div>
                     <select id="filter-species" class="border border-beige-dark rounded-xl px-3 py-2 text-xs font-semibold text-gray-700 bg-white outline-none focus:ring-2 focus:ring-primary" onchange="renderUserCatalog()">
                         <option value="all">Todas as Espécies</option>
                         <option value="Cachorro">Cachorros</option>
@@ -428,29 +402,6 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="user-godchildren-grid">
-                <!-- Gerado via JS -->
-            </div>
-        </section>
-
-        <!-- ================= VIEW: USER ADOPTION REQUESTS ================= -->
-        <section id="view-user-requests" class="hide p-4 sm:p-6 max-w-7xl mx-auto space-y-6">
-            <div class="border-b border-beige-dark pb-4">
-                <h1 class="text-2xl sm:text-3xl font-extrabold text-secondary">Minhas Solicitações 📋</h1>
-                <p class="text-xs sm:text-sm text-gray-600">Acompanhe o andamento dos seus pedidos de adoção.</p>
-            </div>
-
-            <div id="requests-empty" class="hide text-center py-12 bg-white rounded-2xl border border-beige-dark shadow-sm">
-                <div class="w-16 h-16 bg-beige rounded-full flex items-center justify-center mx-auto mb-3 text-primary text-2xl">
-                    <i class="fa-solid fa-clipboard-list"></i>
-                </div>
-                <h3 class="text-lg font-bold text-gray-800">Você ainda não enviou solicitações de adoção</h3>
-                <p class="text-gray-500 text-xs mt-1 max-w-md mx-auto">Encontre um amigo no catálogo e preencha o questionário de adoção responsável.</p>
-                <button onclick="navigate('view-user-catalog')" class="mt-4 bg-primary text-white font-bold text-xs px-5 py-2.5 rounded-xl hover:bg-primary-dark transition shadow">
-                    Explorar Animais para Adotar
-                </button>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="user-requests-grid">
                 <!-- Gerado via JS -->
             </div>
         </section>
@@ -722,28 +673,6 @@
          </div>
     </div>
 
-    <!-- Modal Usuário: Editar Contribuição do Apadrinhamento -->
-    <div id="modal-edit-sponsor" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-[60] flex items-center justify-center hide p-4">
-         <div class="bg-white rounded-3xl shadow-2xl w-full max-w-sm p-6 text-center border border-beige-dark">
-             <div class="w-14 h-14 bg-beige text-primary rounded-full flex items-center justify-center text-2xl mx-auto mb-3 shadow-inner">
-                <i class="fa-solid fa-pen-to-square"></i>
-             </div>
-             <h2 class="text-lg font-extrabold text-secondary mb-1">Editar Contribuição</h2>
-             <p class="text-xs text-gray-600 mb-5">Afilhado(a): <strong id="edit-sponsor-animal-name" class="text-primary"></strong></p>
-             <input type="hidden" id="edit-sponsor-id">
-             <div class="mb-5 text-left">
-                 <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Novo valor (R$):</label>
-                 <input type="number" id="edit-sponsor-amount" min="1" step="1" class="w-full px-3 py-2 border rounded-xl outline-none focus:ring-2 focus:ring-primary text-center text-lg font-bold text-secondary">
-             </div>
-             <div class="flex flex-col gap-2">
-                 <button onclick="saveSponsorEdit()" class="w-full py-3 bg-primary text-white rounded-xl font-bold text-xs shadow-md hover:bg-primary-dark transition">
-                    Salvar Alteração
-                 </button>
-                 <button onclick="closeModal('modal-edit-sponsor')" class="w-full py-2 text-gray-500 hover:bg-gray-100 rounded-xl text-xs font-semibold">Cancelar</button>
-             </div>
-         </div>
-    </div>
-
     <!-- Modal Usuário: Doação PIX -->
     <div id="modal-pix" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-[60] flex items-center justify-center hide p-4">
          <div class="bg-white rounded-3xl shadow-2xl w-full max-w-sm text-center p-6 border border-beige-dark relative">
@@ -796,17 +725,8 @@
         let chartFluxoInstance = null;
         let chartEspeciesInstance = null;
 
-        const FUMACA_PHOTO = 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Ferret_2008.png/960px-Ferret_2008.png';
-
         // Inicialização do Banco com dados históricos simulando funcionamento real
         function initDB() {
-            // Corrige a foto quebrada do Fumaça em bases já salvas no navegador
-            const savedAnimals = JSON.parse(localStorage.getItem(DB_KEYS.animals) || 'null');
-            if (savedAnimals) {
-                const fumaca = savedAnimals.find(a => a.id === 'a7' && a.photos && a.photos[0] && a.photos[0].includes('photo-1615087380697'));
-                if (fumaca) { fumaca.photos = [FUMACA_PHOTO]; localStorage.setItem(DB_KEYS.animals, JSON.stringify(savedAnimals)); }
-            }
-
             if (!localStorage.getItem(DB_KEYS.users)) {
                 localStorage.setItem(DB_KEYS.users, JSON.stringify([
                     { id: 'u1', name: 'Administrador ONG', email: 'admin@ong.com', password: 'admin', role: 'admin' },
@@ -823,7 +743,7 @@
                     { id: 'a4', name: 'Kekel', species: 'Ave', breed: 'Calopsita Silvestre', age: 2, sex: 'Macho', size: 'Pequeno', health: 'Mansinho, manso de mão, asas aparadas, alimentação à base de extrusada.', status: 'Disponível', photos: ['https://images.unsplash.com/photo-1552728089-57bdde30beb3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'] },
                     { id: 'a5', name: 'Barney', species: 'Roedor', breed: 'Hamster Sírio', age: 0.8, sex: 'Macho', size: 'Pequeno', health: 'Ativo e brincalhão. Requer gaiola espaçosa com rodinha silenciosa.', status: 'Disponível', photos: ['https://images.unsplash.com/photo-1425082661705-1834bfd09dca?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'] },
                     { id: 'a6', name: 'Thor', species: 'Cachorro', breed: 'Golden Retriever Mix', age: 4, sex: 'Macho', size: 'Grande', health: 'Castrado, vacinas em dia, tratamento profilático para articulações.', status: 'Disponível', photos: ['https://images.unsplash.com/photo-1552053831-71594a27632d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'] },
-                    { id: 'a7', name: 'Fumaça', species: 'Roedor', breed: 'Ferret (Furão Doméstico)', age: 1.2, sex: 'Macho', size: 'Pequeno', health: 'Vermifugado e vacinado contra cinomose. Muito curioso e interativo.', status: 'Disponível', photos: [FUMACA_PHOTO] },
+                    { id: 'a7', name: 'Fumaça', species: 'Roedor', breed: 'Ferret (Furão Doméstico)', age: 1.2, sex: 'Macho', size: 'Pequeno', health: 'Vermifugado e vacinado contra cinomose. Muito curioso e interativo.', status: 'Disponível', photos: ['https://images.pexels.com/photos/32404316/pexels-photo-32404316.jpeg?auto=compress&cs=tinysrgb&w=600'] },
                     { id: 'a8', name: 'Belinha', species: 'Cachorro', breed: 'Poodle Toy SRD', age: 5, sex: 'Fêmea', size: 'Pequeno', health: 'Castrada, limpa de tártaro realizada recentemente. Adora colo.', status: 'Adotado', photos: ['https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'] }
                 ]));
             }
@@ -952,47 +872,18 @@
         }
 
         // --- Navigation ---
-        const views = ['view-auth', 'view-admin-dashboard', 'view-admin-animals', 'view-admin-campaigns', 'view-user-catalog', 'view-user-campaigns', 'view-user-godchildren', 'view-user-requests'];
-
+        const views = ['view-auth', 'view-admin-dashboard', 'view-admin-animals', 'view-admin-campaigns', 'view-user-catalog', 'view-user-campaigns', 'view-user-godchildren'];
+        
         function navigate(viewId) {
             views.forEach(v => document.getElementById(v).classList.add('hide'));
             document.getElementById(viewId).classList.remove('hide');
-            closeMobileMenu();
-            renderView(viewId);
-        }
-
-        function renderView(viewId) {
+            
             if(viewId === 'view-admin-dashboard') renderDashboard();
             if(viewId === 'view-admin-animals') renderAdminAnimals();
             if(viewId === 'view-admin-campaigns') renderAdminCampaigns();
             if(viewId === 'view-user-catalog') renderUserCatalog();
             if(viewId === 'view-user-campaigns') renderUserCampaigns();
             if(viewId === 'view-user-godchildren') renderUserGodchildren();
-            if(viewId === 'view-user-requests') renderUserRequests();
-        }
-
-        // Re-renderiza a tela visível sempre que os dados mudam (sem precisar de F5)
-        function refreshCurrentView() {
-            if (!currentUser) return;
-            const visible = views.find(v => !document.getElementById(v).classList.contains('hide'));
-            if (visible) renderView(visible);
-        }
-
-        // Sincroniza alterações feitas em outras abas (ex: usuário doa via PIX enquanto o Admin está no Dashboard)
-        window.addEventListener('storage', (e) => {
-            if (Object.values(DB_KEYS).includes(e.key)) refreshCurrentView();
-        });
-
-        // --- Mobile Menu ---
-        function toggleMobileMenu() {
-            const menu = document.getElementById('mobile-menu');
-            const isOpen = !menu.classList.toggle('hidden');
-            document.getElementById('mobile-menu-icon').className = isOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
-        }
-
-        function closeMobileMenu() {
-            document.getElementById('mobile-menu').classList.add('hidden');
-            document.getElementById('mobile-menu-icon').className = 'fa-solid fa-bars';
         }
 
         function navigateHome() {
@@ -1006,31 +897,18 @@
             const mobNav = document.getElementById('mobile-menu');
             const greeting = document.getElementById('user-greeting');
             const btnLogout = document.getElementById('btn-logout');
-            const btnMobileMenu = document.getElementById('btn-mobile-menu');
-
+            
             if (!currentUser) {
                 nav.innerHTML = '';
                 mobNav.innerHTML = '';
                 greeting.classList.add('hidden');
                 btnLogout.classList.add('hidden');
-                btnMobileMenu.classList.add('hidden');
                 navigate('view-auth');
             } else {
                 greeting.innerText = `Olá, ${currentUser.name.split(' ')[0]}`;
                 greeting.classList.remove('hidden');
                 btnLogout.classList.remove('hidden');
-                btnMobileMenu.classList.remove('hidden');
-
-                const mobileMenu = (links) => `
-                    <div class="flex items-center gap-2 pb-3 border-b border-beige-dark text-sm font-semibold text-gray-700">
-                        <i class="fa-solid fa-circle-user text-primary text-lg"></i> ${currentUser.name}
-                    </div>
-                    ${links}
-                    <button onclick="logout()" class="mt-1 pt-3 border-t border-beige-dark text-left text-sm text-red-600 font-bold flex items-center gap-2">
-                        <i class="fa-solid fa-right-from-bracket"></i> Sair
-                    </button>
-                `;
-
+                
                 if (currentUser.role === 'admin') {
                     const links = `
                         <a href="#" onclick="navigate('view-admin-dashboard')" class="text-gray-700 hover:text-primary font-bold text-xs uppercase tracking-wider transition">Dashboard</a>
@@ -1038,17 +916,16 @@
                         <a href="#" onclick="navigate('view-admin-campaigns')" class="text-gray-700 hover:text-primary font-bold text-xs uppercase tracking-wider transition">Campanhas</a>
                     `;
                     nav.innerHTML = links;
-                    mobNav.innerHTML = mobileMenu(links);
+                    mobNav.innerHTML = links;
                     navigate('view-admin-dashboard');
                 } else {
                     const links = `
                         <a href="#" onclick="navigate('view-user-catalog')" class="text-gray-700 hover:text-primary font-bold text-xs uppercase tracking-wider transition">Adotar</a>
                         <a href="#" onclick="navigate('view-user-campaigns')" class="text-gray-700 hover:text-primary font-bold text-xs uppercase tracking-wider transition">Campanhas</a>
                         <a href="#" onclick="navigate('view-user-godchildren')" class="text-gray-700 hover:text-primary font-bold text-xs uppercase tracking-wider transition">Meus Afilhados</a>
-                        <a href="#" onclick="navigate('view-user-requests')" class="text-gray-700 hover:text-primary font-bold text-xs uppercase tracking-wider transition">Minhas Solicitações</a>
                     `;
                     nav.innerHTML = links;
-                    mobNav.innerHTML = mobileMenu(links);
+                    mobNav.innerHTML = links;
                     navigate('view-user-catalog');
                 }
             }
@@ -1113,55 +990,7 @@
                 </tr>`;
             }).join('') || '<tr><td colspan="4" class="p-4 text-center text-gray-400">Nenhuma doação recente.</td></tr>';
 
-            renderCharts(animals, adoptions, sponsorships);
-        }
-
-        // --- Exportação CSV (compatível com Excel / Google Sheets) ---
-        function exportCSV(type) {
-            const users = getDB(DB_KEYS.users);
-            const animals = getDB(DB_KEYS.animals);
-            const campaigns = getDB(DB_KEYS.campaigns);
-            let header, rows, filename;
-
-            if (type === 'adoptions') {
-                header = ['Adotante', 'E-mail', 'Animal', 'Motivo', 'Outros Animais', 'Moradia', 'Visitas Pós-Adoção', 'Status', 'Data'];
-                rows = getDB(DB_KEYS.adoptions).map(a => {
-                    const u = users.find(x => x.id === a.userId);
-                    const an = animals.find(x => x.id === a.animalId);
-                    return [u ? u.name : 'Solicitante', u ? u.email : '', an ? an.name : 'Pet', a.reason, a.otherPets, a.housing, a.followup, a.status, a.date];
-                });
-                filename = 'solicitacoes_adocao.csv';
-            } else {
-                header = ['Doador', 'E-mail', 'Campanha', 'Data', 'Valor (R$)'];
-                rows = getDB(DB_KEYS.donations).map(d => {
-                    const u = users.find(x => x.id === d.userId);
-                    const c = campaigns.find(x => x.id === d.campaignId);
-                    return [u ? u.name : 'Doador Anônimo', u ? u.email : '', c ? c.title : 'Geral', d.date, Number(d.amount).toFixed(2).replace('.', ',')];
-                });
-                filename = 'doacoes_campanhas.csv';
-            }
-
-            const escape = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-            const csv = [header, ...rows].map(r => r.map(escape).join(';')).join('\r\n');
-            const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8;' });
-            const link = document.createElement('a');
-            link.href = URL.createObjectURL(blob);
-            link.download = filename;
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
-            URL.revokeObjectURL(link.href);
-            showToast('Arquivo CSV exportado!');
-        }
-
-        // --- Reset do Banco de Dados Demo ---
-        function resetDemoData() {
-            showConfirm('Todos os dados de teste serão apagados e a base original de demonstração será restaurada.', 'Resetar Dados de Teste', () => {
-                Object.values(DB_KEYS).forEach(k => localStorage.removeItem(k));
-                initDB();
-                navigate('view-admin-dashboard');
-                showToast('Base de demonstração restaurada!');
-            });
+            renderCharts(animals);
         }
 
         function updateAdoptionStatus(adoptionId, newStatus) {
@@ -1169,8 +998,7 @@
             const index = adoptions.findIndex(a => a.id === adoptionId);
             if(index > -1) {
                 adoptions[index].status = newStatus;
-                if(newStatus === 'Aprovado') adoptions[index].approvedDate = new Date().toLocaleDateString('pt-BR');
-
+                
                 // Se aprovado, atualiza status do pet para "Adotado"
                 if(newStatus === 'Aprovado') {
                     let animals = getDB(DB_KEYS.animals);
@@ -1188,35 +1016,19 @@
         }
 
         // Renderização dos Gráficos Interativos (Chart.js)
-        function renderCharts(animals, adoptions, sponsorships) {
-            // Chart 1: Fluxo dos Últimos 6 Meses (calculado a partir dos dados reais)
-            const monthNames = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
-            const now = new Date();
-            const months = [];
-            for (let i = 5; i >= 0; i--) {
-                const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
-                months.push({ m: d.getMonth() + 1, y: d.getFullYear(), label: monthNames[d.getMonth()] });
-            }
-            const monthKey = (dateStr) => {
-                const [, m, y] = String(dateStr || '').split(',')[0].trim().split('/');
-                return `${Number(m)}/${Number(y)}`;
-            };
-            const countByMonth = (items, getDate) => months.map(mo => items.filter(it => monthKey(getDate(it)) === `${mo.m}/${mo.y}`).length);
-
-            const adoptionsData = countByMonth(adoptions.filter(a => a.status === 'Aprovado'), a => a.approvedDate || a.date);
-            const sponsorshipsData = countByMonth(sponsorships, s => s.startDate);
-
+        function renderCharts(animals) {
+            // Chart 1: Fluxo dos Últimos 6 Meses
             const ctxFluxo = document.getElementById('chart-fluxo').getContext('2d');
             if(chartFluxoInstance) chartFluxoInstance.destroy();
-
+            
             chartFluxoInstance = new Chart(ctxFluxo, {
                 type: 'line',
                 data: {
-                    labels: months.map(mo => mo.label),
+                    labels: ['Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out'],
                     datasets: [
                         {
                             label: 'Adoções Concluídas',
-                            data: adoptionsData,
+                            data: [3, 5, 4, 7, 6, 8],
                             borderColor: '#C17743',
                             backgroundColor: 'rgba(193, 119, 67, 0.1)',
                             borderWidth: 3,
@@ -1225,7 +1037,7 @@
                         },
                         {
                             label: 'Novos Apadrinhamentos',
-                            data: sponsorshipsData,
+                            data: [2, 4, 6, 5, 8, 10],
                             borderColor: '#27272A',
                             backgroundColor: 'rgba(39, 39, 42, 0.05)',
                             borderWidth: 2,
@@ -1238,7 +1050,7 @@
                     responsive: true,
                     maintainAspectRatio: false,
                     plugins: { legend: { position: 'top', labels: { font: { family: 'Inter', size: 11 } } } },
-                    scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+                    scales: { y: { beginAtZero: true } }
                 }
             });
 
@@ -1492,12 +1304,9 @@
             let animals = getDB(DB_KEYS.animals).filter(a => a.status === 'Disponível');
             const speciesFilter = document.getElementById('filter-species').value;
             const sizeFilter = document.getElementById('filter-size').value;
-            const normalize = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-            const searchTerm = normalize(document.getElementById('filter-search').value.trim());
 
             if (speciesFilter !== 'all') animals = animals.filter(a => a.species === speciesFilter);
             if (sizeFilter !== 'all') animals = animals.filter(a => a.size === sizeFilter);
-            if (searchTerm) animals = animals.filter(a => normalize(a.name).includes(searchTerm) || normalize(a.breed).includes(searchTerm));
 
             const grid = document.getElementById('user-catalog-grid');
             document.getElementById('catalog-count-badge').innerText = `Exibindo ${animals.length} pet(s) disponível(is)`;
@@ -1511,7 +1320,7 @@
                 <div class="bg-white rounded-2xl shadow-sm border border-beige-dark hover:shadow-xl transition-shadow cursor-pointer overflow-hidden flex flex-col justify-between" onclick="openAnimalDetails('${a.id}')">
                     <div>
                         <div class="h-48 overflow-hidden relative bg-beige/30">
-                            <img src="${a.photos && a.photos.length > 0 ? a.photos[0] : 'https://placehold.co/400x300'}" class="w-full h-full object-cover transition-transform hover:scale-105 duration-500">
+                            <img src="${a.photos && a.photos.length > 0 ? a.photos[0] : 'https://placehold.co/400x300/F4ECE1/C17743?text=Foto+Pet'}" onerror="this.src='https://placehold.co/400x300/F4ECE1/C17743?text=Sem+Foto'" class="w-full h-full object-cover transition-transform hover:scale-105 duration-500">
                             <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-full text-[10px] font-bold text-primary shadow">
                                 ${a.size}
                             </div>
@@ -1540,7 +1349,9 @@
             if(!animal) return;
             currentAnimalContext = animal;
 
-            document.getElementById('detail-photo').src = animal.photos && animal.photos.length > 0 ? animal.photos[0] : 'https://placehold.co/400x300';
+            const detailImg = document.getElementById('detail-photo');
+            detailImg.onerror = function() { this.src = 'https://placehold.co/400x300/F4ECE1/C17743?text=Sem+Foto'; };
+            detailImg.src = animal.photos && animal.photos.length > 0 ? animal.photos[0] : 'https://placehold.co/400x300/F4ECE1/C17743?text=Foto+Pet';
             document.getElementById('detail-name').innerText = animal.name;
             document.getElementById('detail-breed').innerText = animal.breed || 'SRD';
             document.getElementById('detail-age').innerText = `${animal.age} ano(s)`;
@@ -1590,47 +1401,7 @@
             
             setDB(DB_KEYS.adoptions, adoptions);
             closeModal('modal-adopt');
-            showToast('Solicitação de adoção enviada! Acompanhe em "Minhas Solicitações".');
-            refreshCurrentView();
-        }
-
-        // --- User: Minhas Solicitações ---
-        function renderUserRequests() {
-            const adoptions = getDB(DB_KEYS.adoptions).filter(a => a.userId === currentUser.id);
-            const animals = getDB(DB_KEYS.animals);
-            const grid = document.getElementById('user-requests-grid');
-            const emptyState = document.getElementById('requests-empty');
-
-            if(adoptions.length === 0) {
-                grid.innerHTML = '';
-                emptyState.classList.remove('hide');
-                return;
-            }
-
-            emptyState.classList.add('hide');
-            grid.innerHTML = adoptions.slice().reverse().map(r => {
-                const a = animals.find(x => x.id === r.animalId);
-                const badgeClass = r.status === 'Aprovado' ? 'bg-green-100 text-green-700' : r.status === 'Recusado' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700';
-                const badgeIcon = r.status === 'Aprovado' ? 'fa-circle-check' : r.status === 'Recusado' ? 'fa-circle-xmark' : 'fa-hourglass-half';
-
-                return `
-                <div class="bg-white rounded-2xl shadow-sm border border-beige-dark p-5 flex flex-col sm:flex-row gap-5">
-                    <img src="${a && a.photos && a.photos.length > 0 ? a.photos[0] : 'https://placehold.co/100'}" class="w-24 h-24 rounded-2xl object-cover border shadow-sm mx-auto sm:mx-0">
-                    <div class="flex-1">
-                        <div class="flex items-start justify-between gap-2 mb-1">
-                            <h3 class="text-lg font-extrabold text-secondary">${a ? a.name : 'Pet'}</h3>
-                            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold whitespace-nowrap flex items-center gap-1 ${badgeClass}"><i class="fa-solid ${badgeIcon}"></i> ${r.status}</span>
-                        </div>
-                        <p class="text-xs text-gray-500 mb-3">Enviada em: ${r.date}</p>
-                        <ul class="text-xs text-gray-600 space-y-1 bg-beige/40 p-3 rounded-xl border border-beige-dark">
-                            <li><strong>Motivo:</strong> ${r.reason}</li>
-                            <li><strong>Outros animais:</strong> ${r.otherPets}</li>
-                            <li><strong>Moradia:</strong> ${r.housing}</li>
-                            <li><strong>Visitas pós-adoção:</strong> ${r.followup}</li>
-                        </ul>
-                    </div>
-                </div>
-            `}).join('');
+            showToast('Solicitação de adoção enviada! A equipe entrará em contato.');
         }
 
         // --- User Sponsoring (Apadrinhamento) ---
@@ -1691,7 +1462,6 @@
             setDB(DB_KEYS.sponsorships, sponsorships);
             closeModal('modal-sponsor');
             showToast(`Obrigado! Você agora é padrinho do(a) ${currentAnimalContext.name}! ❤️`);
-            refreshCurrentView();
         }
 
         // --- User Campaigns & PIX ---
@@ -1767,7 +1537,7 @@
 
             closeModal('modal-pix');
             showToast('Doação confirmada! Muito obrigado pela ajuda!');
-            refreshCurrentView();
+            renderUserCampaigns();
         }
 
         // --- User: Meus Afilhados ---
@@ -1795,17 +1565,9 @@
                         <h3 class="text-lg font-extrabold text-secondary">${a.name}</h3>
                         <p class="text-xs text-gray-500 mb-1">Apadrinhado em: ${s.startDate}</p>
                         <p class="text-xs font-bold text-primary mb-3">Modalidade: ${s.frequency === 'monthly' ? 'Mensal Recorrente' : 'Doação Única'} (${formatMoney(s.amount)})</p>
-                        <div class="flex flex-wrap gap-2 justify-center sm:justify-start">
-                            <button onclick="simulateMonthlyPayment('${s.id}')" class="text-xs bg-beige hover:bg-beige-dark text-primary-dark font-bold px-4 py-2 rounded-xl border border-beige-dark transition">
-                                Simular Pagamento do Mês
-                            </button>
-                            <button onclick="openSponsorEdit('${s.id}')" class="text-xs bg-white hover:bg-beige/60 text-secondary font-bold px-3 py-2 rounded-xl border border-beige-dark transition flex items-center gap-1">
-                                <i class="fa-solid fa-pen"></i> Editar Contribuição
-                            </button>
-                            <button onclick="cancelSponsorship('${s.id}')" class="text-xs bg-white hover:bg-red-50 text-red-600 font-bold px-3 py-2 rounded-xl border border-red-200 transition flex items-center gap-1">
-                                <i class="fa-solid fa-heart-crack"></i> Cancelar Apadrinhamento
-                            </button>
-                        </div>
+                        <button onclick="simulateMonthlyPayment('${s.id}')" class="text-xs bg-beige hover:bg-beige-dark text-primary-dark font-bold px-4 py-2 rounded-xl border border-beige-dark transition">
+                            Simular Pagamento do Mês
+                        </button>
                     </div>
                 </div>
             `}).join('');
@@ -1815,45 +1577,21 @@
             showToast('Pagamento do mês simulação realizada com sucesso!', 'success');
         }
 
-        function openSponsorEdit(sponsorId) {
-            const s = getDB(DB_KEYS.sponsorships).find(x => x.id === sponsorId);
-            if(!s) return;
-            const a = getDB(DB_KEYS.animals).find(x => x.id === s.animalId);
-            document.getElementById('edit-sponsor-id').value = s.id;
-            document.getElementById('edit-sponsor-animal-name').innerText = a ? a.name : 'Pet';
-            document.getElementById('edit-sponsor-amount').value = s.amount;
-            openModal('modal-edit-sponsor');
-        }
-
-        function saveSponsorEdit() {
-            const amount = parseFloat(document.getElementById('edit-sponsor-amount').value);
-            if(!amount || amount < 1) { showToast('Digite um valor válido.', 'error'); return; }
-
-            const sponsorships = getDB(DB_KEYS.sponsorships);
-            const index = sponsorships.findIndex(x => x.id === document.getElementById('edit-sponsor-id').value);
-            if(index > -1) {
-                sponsorships[index].amount = amount;
-                setDB(DB_KEYS.sponsorships, sponsorships);
-                showToast(`Contribuição atualizada para ${formatMoney(amount)}!`);
-            }
-            closeModal('modal-edit-sponsor');
-            refreshCurrentView();
-        }
-
-        function cancelSponsorship(sponsorId) {
-            const s = getDB(DB_KEYS.sponsorships).find(x => x.id === sponsorId);
-            if(!s) return;
-            const a = getDB(DB_KEYS.animals).find(x => x.id === s.animalId);
-            showConfirm(`Que pena! Sua ajuda fez muita diferença na vida de ${a ? a.name : 'seu afilhado'}. Deseja mesmo encerrar este apadrinhamento?`, 'Cancelar Apadrinhamento', () => {
-                setDB(DB_KEYS.sponsorships, getDB(DB_KEYS.sponsorships).filter(x => x.id !== sponsorId));
-                showToast('Apadrinhamento encerrado. Obrigado por todo o apoio! 💛');
-                refreshCurrentView();
-            });
-        }
-
         // Initialization
         window.addEventListener('DOMContentLoaded', () => {
             initDB();
+            // Garante a atualização da foto do Fumaça no localStorage
+            let savedAnimals = getDB(DB_KEYS.animals);
+            let updated = false;
+            const ferretUrl = 'https://images.pexels.com/photos/32404316/pexels-photo-32404316.jpeg?auto=compress&cs=tinysrgb&w=600';
+            savedAnimals.forEach(a => {
+                if (a.id === 'a7' && a.photos && a.photos[0] !== ferretUrl) {
+                    a.photos[0] = ferretUrl;
+                    updated = true;
+                }
+            });
+            if (updated) setDB(DB_KEYS.animals, savedAnimals);
+            
             setupEnvironment();
         });
     </script>
